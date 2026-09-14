@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surtido de gomitas · pedidos por WhatsApp</title>
+<meta name="description" content="Bolsas de surtido de gomitas, con y sin chile. Tiburones, aros de sandía y gusanitos. Pedidos por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#FFE7A6; --papel-2:#FFF7E4;
+  --chamoy:#B3122B; --tamarindo:#6E2E12; --limon:#97C41F;
+  --tinta:#3A1A0B; --radio:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:'Karla',system-ui,sans-serif;font-size:17px;line-height:1.55;padding-bottom:108px}
+h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.1;margin:0}
+p{margin:0 0 .8em}
+.envoltura{max-width:900px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid var(--tamarindo);outline-offset:3px;border-radius:6px}
+
+/* portada */
+.portada{background:var(--chamoy);color:#FFE7A6;padding:38px 0 4px}
+.marca{font-size:15px;font-weight:600;opacity:.85;margin-bottom:10px}
+.portada h1{font-size:clamp(42px,12vw,72px);font-weight:800;max-width:10ch}
+.portada h1 .limon{color:var(--limon)}
+.entrada{max-width:34ch;margin-top:14px;color:#FFEFC6}
+.datos-rapidos{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 30px}
+.dato{background:rgba(255,231,166,.14);border:1.5px solid rgba(255,231,166,.5);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:600}
+.escurrido{display:block;width:100%;height:34px;margin-bottom:-1px}
+
+section{padding:36px 0}
+.titulo-seccion{font-size:clamp(28px,7vw,40px);font-weight:800;margin-bottom:6px}
+.bajada{max-width:52ch;margin-bottom:24px}
+
+/* bolsas */
+.rejilla{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:660px){.rejilla{grid-template-columns:1fr 1fr}}
+.bolsa{background:var(--papel-2);border:2.5px solid var(--tinta);border-radius:var(--radio);box-shadow:5px 6px 0 var(--tinta);overflow:hidden;display:flex;flex-direction:column}
+.bolsa.agotada{opacity:.55}
+.sello{background:var(--c,var(--limon));padding:9px 16px 16px;position:relative;color:#fff}
+.sello .tipo{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px}
+.sello::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:14px;
+  background-image:radial-gradient(circle 7px at 7px 7px,var(--papel-2) 97%,transparent 100%);
+  background-size:16px 14px;background-repeat:repeat-x}
+.cuerpo{padding:20px 16px 16px;display:flex;flex-direction:column;flex:1}
+.bolsa h3{font-size:26px;font-weight:800}
+
+.medida{display:flex;align-items:baseline;gap:10px;margin:12px 0 4px;padding:12px 0;border-top:2px solid rgba(58,26,11,.2);border-bottom:2px solid rgba(58,26,11,.2)}
+.medida .cifra{font-family:'Baloo 2',sans-serif;font-size:38px;font-weight:800;line-height:.9}
+.medida .unidad{font-family:'Baloo 2',sans-serif;font-size:16px;font-weight:700}
+
+.lleva{font-size:14px;font-weight:600;margin:14px 0 8px;color:var(--tamarindo)}
+.tipos{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
+.tipos li{border:2px solid var(--tinta);border-radius:999px;padding:4px 13px;font-size:15px;font-weight:600}
+
+.pie-bolsa{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:18px}
+.precio{font-family:'Baloo 2',sans-serif;font-size:30px;font-weight:800;line-height:1}
+.etiqueta-agotado{font-family:'Baloo 2',sans-serif;font-weight:700;background:var(--tinta);color:var(--papel);border-radius:999px;padding:7px 16px;font-size:15px}
+.sumador{display:flex;align-items:center;gap:4px;border:2.5px solid var(--tinta);border-radius:999px;background:#fff;padding:3px}
+.sumador button{width:36px;height:36px;border:0;border-radius:50%;cursor:pointer;background:var(--tinta);color:var(--papel);font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:700;line-height:1}
+.sumador .cant{min-width:26px;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:19px}
+.agregar{font-family:'Baloo 2',sans-serif;font-size:17px;font-weight:700;background:var(--limon);color:var(--tinta);border:2.5px solid var(--tinta);border-radius:999px;padding:8px 20px;cursor:pointer;box-shadow:3px 3px 0 var(--tinta)}
+.agregar:active{transform:translate(3px,3px);box-shadow:none}
+
+.wa{display:inline-flex;align-items:center;gap:9px;font-family:'Baloo 2',sans-serif;font-size:19px;font-weight:700;background:var(--limon);color:var(--tinta);text-decoration:none;border:2.5px solid var(--tinta);border-radius:999px;padding:11px 24px;cursor:pointer;box-shadow:4px 4px 0 var(--tinta)}
+.wa:active{transform:translate(4px,4px);box-shadow:none}
+.wa svg{width:22px;height:22px;flex:none}
+
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--tinta);color:var(--papel);border-top:3px solid var(--chamoy);transform:translateY(110%);transition:transform .22s ease-out}
+.barra.visible{transform:none}
+@media(prefers-reduced-motion:reduce){.barra{transition:none}}
+.barra .envoltura{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px}
+.resumen .n{font-family:'Baloo 2',sans-serif;font-size:15px;font-weight:600;opacity:.8}
+.resumen .monto{font-family:'Baloo 2',sans-serif;font-size:27px;font-weight:800;line-height:1.1}
+.barra .wa{box-shadow:none;border-color:var(--papel)}
+
+footer{background:var(--chamoy);color:#FFE7A6;padding:34px 0 40px}
+footer h2{font-size:30px;font-weight:800;margin-bottom:10px}
+footer p{max-width:44ch;color:#FFEFC6}
+.aviso{font-size:14px;opacity:.75;margin-top:18px}
+
+/* panel */
+#panel{display:none;background:var(--tinta);color:var(--papel);padding:26px 0 34px}
+#panel.abierto{display:block}
+#panel h2{font-size:30px;font-weight:800;margin-bottom:4px}
+#panel .nota{color:#F0D9B0;max-width:58ch;font-size:15.5px}
+.tarjeta-edit{background:rgba(255,231,166,.08);border:2px solid rgba(255,231,166,.35);border-radius:14px;padding:16px;margin:16px 0}
+.fila{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.campo{display:flex;flex-direction:column;gap:5px;flex:1 1 140px}
+.campo span{font-weight:600;font-size:14px}
+.campo input{font-family:'Karla',sans-serif;font-size:16px;color:var(--tinta);background:var(--papel-2);border:2px solid var(--tinta);border-radius:10px;padding:9px 11px;width:100%}
+.check{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;flex:0 0 auto;padding-bottom:9px}
+.check input{width:20px;height:20px;accent-color:var(--limon)}
+.renglon{display:flex;gap:8px;align-items:center;margin-top:8px}
+.renglon .campo{margin:0}
+.mini{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;background:var(--papel-2);color:var(--tinta);border:2px solid var(--tinta);border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.mini.peligro{background:var(--chamoy);color:#FFE7A6;border-color:#FFE7A6}
+.equis{width:38px;height:38px;border-radius:50%;padding:0;font-size:18px;flex:none}
+#salida{width:100%;min-height:150px;font-family:ui-monospace,monospace;font-size:13px;background:#2A1207;color:#FFE7A6;border:2px solid rgba(255,231,166,.4);border-radius:12px;padding:12px;margin-top:10px}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="envoltura">
+    <p class="marca">Hechas al momento · Tijuana</p>
+    <h1>Surtido de gomitas, <span class="limon">con o sin chile</span></h1>
+    <p class="entrada">Tiburones, aros de sandía y gusanitos, en bolsa de 100 gramos. Naturales o enchiladas. Eliges, me mandas mensaje y te la llevo.</p>
+    <div class="datos-rapidos">
+      <span class="dato">Entrega en la escuela</span>
+      <span class="dato">Enchiladas ya preparadas</span>
+      <span class="dato">Efectivo o transferencia</span>
+    </div>
+  </div>
+  <svg class="escurrido" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#B3122B" d="M0,0 H1200 V14 c-40,0 -48,12 -86,12 -40,0 -44,-12 -84,-12 -46,0 -50,20 -96,20 -44,0 -48,-20 -92,-20 -42,0 -46,10 -88,10 -44,0 -50,-14 -94,-14 -46,0 -50,18 -96,18 -44,0 -48,-18 -92,-18 -42,0 -48,12 -90,12 -44,0 -48,-12 -90,-12 -40,0 -46,10 -86,10 -38,0 -46,-10 -84,-10 -32,0 -38,6 -62,6 Z"/>
+    <circle fill="#B3122B" cx="248" cy="31" r="3"/><circle fill="#B3122B" cx="702" cy="32" r="2.5"/><circle fill="#B3122B" cx="968" cy="30" r="3.5"/>
+  </svg>
+</header>
+
+<!-- ================= PANEL DE EDICIÓN ================= -->
+<div id="panel">
+  <div class="envoltura">
+    <h2>Panel de edición</h2>
+    <p class="nota">Cambia aquí lo que quieras y míralo abajo al instante. Cuando termines, copia los datos y pégalos en el archivo para que queden guardados en tu página.</p>
+
+    <div class="tarjeta-edit">
+      <div class="fila">
+        <label class="campo" style="flex:1 1 240px"><span>Tu WhatsApp (52 + lada + número)</span>
+          <input id="e-wa" type="text" inputmode="numeric" placeholder="52664XXXXXXX"></label>
+      </div>
+    </div>
+
+    <div id="lista-edit"></div>
+    <button class="mini" id="add-producto">+ Agregar otra bolsa</button>
+
+    <h3 style="margin-top:26px;font-size:21px">Datos para guardar</h3>
+    <p class="nota">Copia todo esto y reemplaza con ello el bloque que está dentro de <code>&lt;script id="datos"&gt;</code> en el archivo.</p>
+    <textarea id="salida" readonly spellcheck="false"></textarea>
+    <div class="acciones">
+      <button class="mini" id="copiar">Copiar datos</button>
+      <button class="mini" id="descargar">Descargar datos.json</button>
+      <button class="mini peligro" id="cerrar-panel">Cerrar panel</button>
+    </div>
+  </div>
+</div>
+
+<main>
+<section id="bolsitas">
+  <div class="envoltura">
+    <h2 class="titulo-seccion">Lo que hay</h2>
+    <p class="bajada">Las enchiladas ya vienen con su chamoy y su chile adentro, listas para abrir. Si la quieres con poquito chile o bien cargada, dímelo en el mensaje y te la preparo así.</p>
+    <div class="rejilla" id="rejilla"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <h2>¿Dudas antes de pedir?</h2>
+    <p>Mándame mensaje y te digo qué tengo hoy. Si pides antes de las 8 pm, te la llevo al día siguiente.</p>
+    <p class="aviso">Los precios pueden cambiar según lo que suba el dulce. Te confirmo el total por WhatsApp antes de preparar tu pedido.</p>
+  </div>
+</footer>
+
+<div class="barra" id="barra" aria-live="polite">
+  <div class="envoltura">
+    <div class="resumen">
+      <div class="n" id="resumen-n">0 bolsas</div>
+      <div class="monto" id="resumen-monto">$0</div>
+    </div>
+    <a class="wa" id="pedir" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.06 24l1.68-6.16A11.87 11.87 0 010 11.93C0 5.35 5.35 0 11.93 0a11.86 11.86 0 018.43 3.5 11.82 11.82 0 013.49 8.43c0 6.58-5.35 11.93-11.93 11.93a11.9 11.9 0 01-5.7-1.45L.06 24zm6.6-3.8l.36.21a9.87 9.87 0 004.92 1.35 9.92 9.92 0 100-19.84 9.92 9.92 0 00-8.4 15.19l.23.37-1 3.65 3.89-.93zm11.36-5.56c-.08-.14-.3-.22-.63-.39-.33-.16-1.95-.96-2.25-1.07-.3-.11-.52-.16-.74.17-.22.33-.85 1.06-1.04 1.28-.19.22-.38.25-.71.08-.33-.16-1.39-.51-2.65-1.63-.98-.87-1.64-1.95-1.83-2.28-.19-.33-.02-.5.14-.67.15-.15.33-.38.5-.58.16-.19.22-.33.33-.55.11-.22.05-.41-.03-.58-.08-.16-.74-1.79-1.02-2.45-.27-.64-.54-.56-.74-.57l-.63-.01c-.22 0-.58.08-.88.41-.3.33-1.15 1.13-1.15 2.75s1.18 3.19 1.34 3.41c.16.22 2.32 3.54 5.62 4.97.79.34 1.4.54 1.87.69.79.25 1.5.22 2.07.13.63-.09 1.95-.8 2.22-1.57.28-.77.28-1.43.2-1.57z"/></svg>
+      Pedir por WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     AQUÍ VIVEN TUS DATOS.
+     No los edites a mano: abre la página con #editar al final
+     de la dirección y usa el panel.
+     ══════════════════════════════════════════════════════════ -->
+<script type="application/json" id="datos">
+{
+  "whatsapp": "52664XXXXXXX",
+  "productos": [
+    {
+      "nombre": "Surtido natural",
+      "chile": false,
+      "gramos": 100,
+      "precio": 25,
+      "agotado": false,
+      "tipos": ["Tiburones", "Aros de sandía", "Gusanitos"]
+    },
+    {
+      "nombre": "Surtido enchilado",
+      "chile": true,
+      "gramos": 100,
+      "precio": 30,
+      "agotado": false,
+      "tipos": ["Tiburones", "Aros de sandía", "Gusanitos"]
+    }
+  ]
+}
+</script>
+
+<script>
+const $ = s => document.querySelector(s);
+const pesos = n => "$" + Number(n || 0).toLocaleString("es-MX");
+let DATOS = JSON.parse($("#datos").textContent);
+const carrito = {};
+
+/* ---------------- tienda ---------------- */
+function render(){
+  $("#rejilla").innerHTML = DATOS.productos.map((p, i) => `
+    <article class="bolsa ${p.agotado ? "agotada" : ""}">
+      <div class="sello" style="--c:${p.chile ? "#B3122B" : "#97C41F"}">
+        <span class="tipo">${p.chile ? "Con chile y chamoy" : "Sin chile"}</span>
+      </div>
+      <div class="cuerpo">
+        <h3>${p.nombre}</h3>
+        <div class="medida">
+          <span class="cifra">${p.gramos}</span>
+          <span class="unidad">gramos</span>
+        </div>
+        <div class="lleva">Trae de todo esto</div>
+        <ul class="tipos">${p.tipos.map(t => `<li>${t}</li>`).join("")}</ul>
+        <div class="pie-bolsa">
+          <div class="precio">${pesos(p.precio)}</div>
+          <div class="control" data-control="${i}"></div>
+        </div>
+      </div>
+    </article>`).join("");
+  DATOS.productos.forEach((_, i) => pintarControl(i));
+  actualizarBarra();
+}
+
+function pintarControl(i){
+  const caja = document.querySelector(`[data-control="${i}"]`);
+  if(!caja) return;
+  if(DATOS.productos[i].agotado){ caja.innerHTML = `<span class="etiqueta-agotado">Se acabó</span>`; return; }
+  const n = carrito[i] || 0;
+  caja.innerHTML = n === 0
+    ? `<button class="agregar" data-mas="${i}">Agregar</button>`
+    : `<div class="sumador">
+         <button data-menos="${i}" aria-label="Quitar una">−</button>
+         <span class="cant">${n}</span>
+         <button data-mas="${i}" aria-label="Agregar otra">+</button>
+       </div>`;
+}
+
+document.addEventListener("click", e => {
+  const mas = e.target.closest("[data-mas]"), menos = e.target.closest("[data-menos]");
+  if(mas){ const i = mas.dataset.mas; carrito[i] = (carrito[i] || 0) + 1; pintarControl(i); actualizarBarra(); }
+  if(menos){ const i = menos.dataset.menos; carrito[i] = Math.max(0, (carrito[i] || 0) - 1);
+    if(!carrito[i]) delete carrito[i]; pintarControl(i); actualizarBarra(); }
+});
+
+function actualizarBarra(){
+  const items = Object.entries(carrito).filter(([i]) => DATOS.productos[i]);
+  const bolsas = items.reduce((a, [, n]) => a + n, 0);
+  const total = items.reduce((a, [i, n]) => a + n * Number(DATOS.productos[i].precio), 0);
+  $("#barra").classList.toggle("visible", bolsas > 0);
+  $("#resumen-n").textContent = bolsas === 1 ? "1 bolsa" : bolsas + " bolsas";
+  $("#resumen-monto").textContent = pesos(total);
+  const lineas = items.map(([i, n]) => {
+    const p = DATOS.productos[i];
+    return `• ${n} × ${p.nombre} (${p.gramos} g) — ${pesos(p.precio * n)}`;
+  }).join("\n");
+  const texto = `¡Hola! Quiero pedir:\n\n${lineas}\n\nTotal: ${pesos(total)}\n\n¿Para cuándo me las tienes?`;
+  $("#pedir").href = "https://wa.me/" + DATOS.whatsapp + "?text=" + encodeURIComponent(texto);
+}
+
+/* ---------------- panel ---------------- */
+function renderEditor(){
+  $("#e-wa").value = DATOS.whatsapp;
+  $("#lista-edit").innerHTML = DATOS.productos.map((p, i) => `
+    <div class="tarjeta-edit" data-p="${i}">
+      <div class="fila">
+        <label class="campo" style="flex:2 1 200px"><span>Nombre</span>
+          <input data-campo="nombre" type="text" value="${p.nombre}"></label>
+        <label class="campo" style="flex:0 1 120px"><span>Gramos</span>
+          <input data-campo="gramos" type="number" min="0" value="${p.gramos}"></label>
+        <label class="campo" style="flex:0 1 120px"><span>Precio</span>
+          <input data-campo="precio" type="number" min="0" value="${p.precio}"></label>
+      </div>
+      <div class="fila" style="margin-top:12px">
+        <label class="check"><input data-campo="chile" type="checkbox" ${p.chile ? "checked" : ""}> Lleva chile y chamoy</label>
+        <label class="check"><input data-campo="agotado" type="checkbox" ${p.agotado ? "checked" : ""}> Se acabó</label>
+      </div>
+      <div style="margin-top:14px;font-weight:600;font-size:14px">Qué gomitas trae</div>
+      ${p.tipos.map((t, j) => `
+        <div class="renglon" data-t="${j}">
+          <label class="campo"><input data-campo="t-nombre" type="text" value="${t}" aria-label="Tipo de gomita"></label>
+          <button class="mini equis" data-borrar-t="${i}:${j}" aria-label="Quitar tipo">×</button>
+        </div>`).join("")}
+      <div class="acciones">
+        <button class="mini" data-add-t="${i}">+ Agregar tipo</button>
+        <button class="mini peligro" data-borrar-p="${i}">Eliminar esta bolsa</button>
+      </div>
+    </div>`).join("");
+  actualizarSalida();
+}
+
+function leerEditor(){
+  DATOS.whatsapp = $("#e-wa").value.replace(/[^0-9]/g, "");
+  DATOS.productos = [...document.querySelectorAll("[data-p]")].map(t => ({
+    nombre:  t.querySelector('[data-campo="nombre"]').value,
+    chile:   t.querySelector('[data-campo="chile"]').checked,
+    gramos:  Number(t.querySelector('[data-campo="gramos"]').value),
+    precio:  Number(t.querySelector('[data-campo="precio"]').value),
+    agotado: t.querySelector('[data-campo="agotado"]').checked,
+    tipos:   [...t.querySelectorAll("[data-t]")].map(r => r.querySelector('[data-campo="t-nombre"]').value)
+  }));
+  actualizarSalida();
+  render();
+}
+
+const actualizarSalida = () => { $("#salida").value = JSON.stringify(DATOS, null, 2); };
+
+$("#panel").addEventListener("input", e => { if(e.target.closest("input")) leerEditor(); });
+
+$("#panel").addEventListener("click", e => {
+  const addT = e.target.closest("[data-add-t]");
+  const delT = e.target.closest("[data-borrar-t]");
+  const delP = e.target.closest("[data-borrar-p]");
+  if(addT){ leerEditor(); DATOS.productos[addT.dataset.addT].tipos.push(""); renderEditor(); render(); }
+  if(delT){ leerEditor(); const [i, j] = delT.dataset.borrarT.split(":").map(Number);
+            DATOS.productos[i].tipos.splice(j, 1); renderEditor(); render(); }
+  if(delP){ leerEditor(); if(confirm("¿Eliminar esta bolsa?")){
+            DATOS.productos.splice(Number(delP.dataset.borrarP), 1); renderEditor(); render(); } }
+});
+
+$("#add-producto").addEventListener("click", () => {
+  leerEditor();
+  DATOS.productos.push({ nombre:"Bolsa nueva", chile:false, gramos:100, precio:25,
+                         agotado:false, tipos:["Tiburones","Aros de sandía","Gusanitos"] });
+  renderEditor(); render();
+});
+
+$("#copiar").addEventListener("click", async () => {
+  try{ await navigator.clipboard.writeText($("#salida").value); $("#copiar").textContent = "Copiado"; }
+  catch{ $("#salida").select(); $("#copiar").textContent = "Selecciónalo y copia"; }
+  setTimeout(() => $("#copiar").textContent = "Copiar datos", 2200);
+});
+
+$("#descargar").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([$("#salida").value], {type:"application/json"}));
+  a.download = "datos.json"; a.click(); URL.revokeObjectURL(a.href);
+});
+
+$("#cerrar-panel").addEventListener("click", () => { location.hash = ""; revisarPanel(); });
+
+function revisarPanel(){
+  const abierto = location.hash === "#editar";
+  $("#panel").classList.toggle("abierto", abierto);
+  if(abierto) renderEditor();
+}
+window.addEventListener("hashchange", revisarPanel);
+
+render();
+revisarPanel();
+</script>
+</body>
+</html>
