@@ -2,7 +2,7 @@
 
 Página para vender bolsas de gomitas en la escuela. Los pedidos llegan por WhatsApp.
 
-**En línea:** https://biotde.github.io/gomitas/
+**En línea:** [https://biotde.github.io/gomitas/](https://deltorox-e-itt.github.io/GomitasITT/)
 
 ## Qué hay aquí
 
